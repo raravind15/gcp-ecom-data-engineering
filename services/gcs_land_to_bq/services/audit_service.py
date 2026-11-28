@@ -1,6 +1,7 @@
 import logging
 import config as config
 from datetime import datetime,timezone
+import os
 
 bq_client=config.get_bq_client()
 

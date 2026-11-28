@@ -1,4 +1,4 @@
-I want to continue my Production GCP Data Engineering project from where we stopped. Please use the following as the project context and continue without redesigning the existing foundation unless there is a clear production benefit.
+I want to continue my Production GCP Data Engineering project from where we stopped. Please use the following as the project context and continue without redesigning the existing foundation unless there is a clear production benefit
 
 =========================================
 PROJECT GOAL
