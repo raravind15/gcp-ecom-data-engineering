@@ -25,6 +25,12 @@ def landing_trigger(cloud_event: CloudEvent):
 
     bucket_name = data["bucket"]
     file_name = data["name"]
+    size = int(data.get("size", 0))
+
+    # folder placeholder, empty object, or not an expected file
+    if file_name.endswith("/") or size == 0:
+        logging.info("Ignoring non-file object: %s", file_name)
+        return ("", 204)   # 2xx so Eventarc does not retry
 
     logging.info(f"Landing file received: {file_name}")
 
