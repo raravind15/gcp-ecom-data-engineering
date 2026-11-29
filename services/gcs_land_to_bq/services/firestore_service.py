@@ -8,12 +8,6 @@ firestore_client = config.get_firestore_client()
 
 COLLECTION_NAME = "processed_files"
 
-def _doc_id(file_name):
-    """
-    GCS object names contain '/', which Firestore treats as a path
-    separator. Convert to a safe single-segment document ID.
-    """
-    return file_name.replace("/", "__")
 
 def claim_file(file_name, event_id):
     """
@@ -24,7 +18,7 @@ def claim_file(file_name, event_id):
 
     doc_ref = firestore_client.collection(
         COLLECTION_NAME
-    ).document( _doc_id(file_name))
+    ).document( file_name)
 
     try:
 
@@ -55,7 +49,7 @@ def mark_success(file_name):
 
     firestore_client.collection(
         COLLECTION_NAME
-    ).document( _doc_id(file_name)).update(
+    ).document( file_name).update(
         {
             "status": "SUCCESS"
         }
@@ -70,7 +64,7 @@ def mark_failed(file_name):
 
     firestore_client.collection(
         COLLECTION_NAME
-    ).document( _doc_id(file_name)).update(
+    ).document( file_name).update(
         {
             "status": "FAILED"
         }
